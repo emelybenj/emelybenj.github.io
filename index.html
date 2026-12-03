@@ -140,7 +140,7 @@ const PROJECTS = [
     thumb: "billy-adventure.jpg",
     desc: "Join Billy as he explores famous European cities and landmarks.",
     tags: ["interactive fiction", "Inky", "other"]
-  }
+  },
   {
   title: "Billy's Big Adventure Prototype Video",
   type: "other",
@@ -214,6 +214,17 @@ thumb.appendChild(badge);
   meta.className = "meta";
   meta.textContent = project.desc;
   body.appendChild(meta);
+  if(project.video){
+  const videoLink = document.createElement("a");
+  videoLink.href = project.video;
+  videoLink.textContent = "▶ Watch Project Video";
+  videoLink.target = "_blank";
+  videoLink.rel = "noopener noreferrer";
+  videoLink.style.display = "inline-block";
+  videoLink.style.marginTop = "12px";
+  videoLink.style.fontWeight = "bold";
+  body.appendChild(videoLink);
+}
 
   if(project.tags){
     const tags = document.createElement("div");
